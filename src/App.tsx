@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { listTickets, VERSION_CONFLICT_TICKET_ID, type Ticket } from './api';
+import { listTickets, type Ticket } from './api';
 import type { CloseDenial } from './close';
 import { closeTicket } from './closeScenario';
 import type { CreateDenial } from './create';
@@ -101,15 +101,8 @@ export default function App() {
         <p className="lede">
           Оператор создаёт заявку, видит очередь и закрывает её. Правило допуска
           одно: <code>canClose</code>. Закрытые заявки уходят в отдельный список.
-          Сервер на учебных данных иногда отвечает конфликтом версии.
         </p>
       </header>
-
-      <p className="sample-banner" role="note">
-        Учебные (вымышленные) данные, не рабочая очередь. Клиент «Север»
-        требует комментарий. Заявка {VERSION_CONFLICT_TICKET_ID} имитирует
-        отказ REST из‑за конфликта версии.
-      </p>
 
       <form className="create-form" onSubmit={(event) => void onCreate(event)}>
         <h2>Новая заявка</h2>

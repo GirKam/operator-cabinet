@@ -11,9 +11,6 @@ export type CloseApiResult =
   | { type: 'ok'; ticket: Ticket }
   | { type: 'versionConflict' };
 
-/** Fake REST: this ticket always answers with a version conflict. */
-export const VERSION_CONFLICT_TICKET_ID = 't-104';
-
 const SAMPLE_TICKETS: Ticket[] = [
   {
     id: 't-101',
@@ -99,10 +96,6 @@ export async function postCloseTicket(
   version: number,
 ): Promise<CloseApiResult> {
   await delay(180);
-
-  if (id === VERSION_CONFLICT_TICKET_ID) {
-    return { type: 'versionConflict' };
-  }
 
   const ticket = tickets.find((item) => item.id === id);
   if (!ticket || ticket.version !== version || ticket.status === 'closed') {

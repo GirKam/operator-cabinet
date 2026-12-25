@@ -4,7 +4,6 @@ import {
   postCloseTicket,
   postCreateTicket,
   resetTickets,
-  VERSION_CONFLICT_TICKET_ID,
 } from './api';
 import { splitQueue } from './queue';
 
@@ -41,14 +40,18 @@ describe('учебный REST', () => {
     expect(closed.map((ticket) => ticket.id)).toContain('t-101');
   });
 
-  test('конфликт версии оставляет заявку в очереди', async () => {
-    const result = await postCloseTicket(VERSION_CONFLICT_TICKET_ID, '', 1);
-    expect(result).toEqual({ type: 'versionConflict' });
+  test('заявка t-104 закрывается и уходит из очереди в закрытые', async () => {
+    const result = await postCloseTicket('t-104', 'накладная напечатана повторно', 1);
+    expect(result.type).toBe('ok');
+    if (result.type !== 'ok') {
+      return;
+    }
+
+    expect(result.ticket.status).toBe('closed');
+    expect(result.ticket.closeComment).toBe('накладная напечатана повторно');
 
     const { open, closed } = splitQueue(listTickets());
-    expect(open.map((ticket) => ticket.id)).toContain(VERSION_CONFLICT_TICKET_ID);
-    expect(closed.map((ticket) => ticket.id)).not.toContain(
-      VERSION_CONFLICT_TICKET_ID,
-    );
+    expect(open.map((ticket) => ticket.id)).not.toContain('t-104');
+    expect(closed.map((ticket) => ticket.id)).toContain('t-104');
   });
 });
